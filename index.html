@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Virtues Canvas - Matti Clements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .canvas-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .canvas-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #4a5568;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        .virtue-item {
+            padding: 8px 0;
+            color: #2d3748;
+            font-size: 0.95em;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .virtue-item:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .tensions-section {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tension-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tension-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #f56565;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tension-title {
+            color: #e53e3e;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tension-description {
+            color: #4a5568;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .development-section {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dev-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dev-title {
+            color: #22543d;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .dev-description {
+            color: #4a5568;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .pattern-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 1024px) {
+            .canvas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .canvas-grid,
+            .tension-grid,
+            .dev-grid,
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Leadership Virtues Canvas</h1>
+        <div class="subtitle">Matti Clements - "The Principled Driver"</div>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">70%</div>
+                <div class="stat-label">Achievement Focus</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">30%</div>
+                <div class="stat-label">Relational Focus</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">14/20</div>
+                <div class="stat-label">Action-Oriented Choices</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Key Tensions Identified</div>
+            </div>
+        </div>
+
+        <div class="canvas-grid">
+            <div class="canvas-section">
+                <h2 class="section-title">🎯 Achievement Through Action</h2>
+                <div class="virtue-item">Courage over Temperance</div>
+                <div class="virtue-item">Decisiveness over Prudence</div>
+                <div class="virtue-item">Industriousness over Contentment</div>
+                <div class="virtue-item">Ambition over Moderation</div>
+                <div class="virtue-item">Resilience over Acceptance</div>
+            </div>
+
+            <div class="canvas-section">
+                <h2 class="section-title">⚖️ Values-Based Leadership</h2>
+                <div class="virtue-item">Righteous Indignation over Patience</div>
+                <div class="virtue-item">Service over Reciprocity</div>
+                <div class="virtue-item">Consistency over Flexibility</div>
+                <div class="virtue-item">Self-criticism over Self-compassion</div>
+                <div class="virtue-item">Intellectual Curiosity as foundation</div>
+            </div>
+
+            <div class="canvas-section">
+                <h2 class="section-title">🤝 Selective Collaboration</h2>
+                <div class="virtue-item">Humility over Magnanimity</div>
+                <div class="virtue-item">Generosity over Justice</div>
+                <div class="virtue-item">Collaboration over Leadership</div>
+                <div class="virtue-item">Compassion over Practical Help</div>
+                <div class="virtue-item">Diplomacy in specific contexts</div>
+            </div>
+
+            <div class="canvas-section">
+                <h2 class="section-title">💪 Distinctive Strengths</h2>
+                <div class="virtue-item">Transformation initiatives</div>
+                <div class="virtue-item">Moral courage in action</div>
+                <div class="virtue-item">Mission-focused teams</div>
+                <div class="virtue-item">Excellence with impact</div>
+                <div class="virtue-item">Principled decision-making</div>
+            </div>
+
+            <div class="canvas-section">
+                <h2 class="section-title">🔍 Pattern Insights</h2>
+                <div class="pattern-badge">Strong action bias</div>
+                <div class="pattern-badge">Values-driven</div>
+                <div class="pattern-badge">Selective engagement</div>
+                <div class="pattern-badge">High standards</div>
+                <div class="pattern-badge">Trust as binary</div>
+            </div>
+
+            <div class="canvas-section">
+                <h2 class="section-title">📊 Decision Patterns</h2>
+                <div class="virtue-item">Theoretical over Practical Wisdom</div>
+                <div class="virtue-item">Open-mindedness with Conviction</div>
+                <div class="virtue-item">Quick action on principles</div>
+                <div class="virtue-item">Analysis-based decisions</div>
+                <div class="virtue-item">Impact prioritization</div>
+            </div>
+        </div>
+
+        <div class="tensions-section">
+            <h2 class="section-title">⚡ Key Tensions & Trade-offs</h2>
+            <div class="tension-grid">
+                <div class="tension-item">
+                    <div class="tension-title">Decisiveness vs. Deliberation</div>
+                    <div class="tension-description">Quick action based on analysis may override valuable experiential input from others.</div>
+                </div>
+                <div class="tension-item">
+                    <div class="tension-title">Truth vs. Harmony</div>
+                    <div class="tension-description">Variable approach between friendliness and righteous indignation creates uncertainty about response patterns.</div>
+                </div>
+                <div class="tension-item">
+                    <div class="tension-title">Achievement vs. Collaboration</div>
+                    <div class="tension-description">Strong individual drive alongside collaborative preferences may create pace mismatches with teams.</div>
+                </div>
+                <div class="tension-item">
+                    <div class="tension-title">Self-Development Inconsistency</div>
+                    <div class="tension-description">Self-acceptance with self-criticism but without structured improvement creates unproductive patterns.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="development-section">
+            <h2 class="section-title">🌱 Development Priorities</h2>
+            <div class="dev-grid">
+                <div class="dev-item">
+                    <div class="dev-title">Patience & Temperance</div>
+                    <div class="dev-description">Zero selection of temperance virtues suggests opportunity to develop sustained patience and measured responses.</div>
+                </div>
+                <div class="dev-item">
+                    <div class="dev-title">Truth-Telling Integration</div>
+                    <div class="dev-description">Develop consistent approaches that maintain both relationships and honesty across all contexts.</div>
+                </div>
+                <div class="dev-item">
+                    <div class="dev-title">Self-Compassion Practice</div>
+                    <div class="dev-description">Build structured self-development approaches to channel self-criticism productively.</div>
+                </div>
+                <div class="dev-item">
+                    <div class="dev-title">Diplomatic Influence</div>
+                    <div class="dev-description">Strengthen comfort with public advocacy to align with strong values orientation.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
